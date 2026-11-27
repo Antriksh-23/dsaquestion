@@ -67,7 +67,7 @@
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold uppercase tracking-wider mb-2">
                         <span>Curated Interview Roadmap</span>
                         <span>•</span>
-                        <span id="total-count-badge">111 Problems</span>
+                        <span id="total-count-badge">116 Problems</span>
                     </div>
                     <h1 class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 tracking-tight">
                         DSA Master Preparation Guide
@@ -102,7 +102,7 @@
                                 <h2 class="text-base font-semibold text-gray-200">Overall Progress</h2>
                                 <p class="text-xs text-gray-400 mt-0.5" id="imp-progress-text">0 / 0 ⭐ Imp solved</p>
                             </div>
-                            <span id="progress-text" class="text-indigo-400 font-bold font-mono text-lg">0 / 111 (0%)</span>
+                            <span id="progress-text" class="text-indigo-400 font-bold font-mono text-lg">0 / 116 (0%)</span>
                         </div>
                         <div class="w-full bg-gray-700/80 rounded-full h-3.5 overflow-hidden p-0.5 border border-gray-600/40">
                             <div id="progress-bar" class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 h-full rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
@@ -291,7 +291,7 @@
     </div>
 
     <script>
-        // Complete Data Source with 9 Categories (111 Problems)
+        // Complete Data Source with 9 Categories (116 Problems)
         const dsaData = {
             "Arrays": [
                 { num: 1, title: "Two Sum", diff: "Easy", pattern: "Hash Map", slug: "two-sum" },
@@ -317,7 +317,10 @@
                 { num: 21, title: "Sliding Window Maximum (Find Maximum Element in a Slide) — LC 239", diff: "Hard", pattern: "Sliding Window / Monotonic Deque", slug: "sliding-window-maximum", imp: true },
                 { num: 22, title: "Trapping Rainwater", diff: "Hard", pattern: "Two Pointers / Monotonic Stack", slug: "trapping-rain-water", imp: true },
                 { num: 23, title: "Median of Two Sorted Arrays", diff: "Hard", pattern: "Binary Search", slug: "median-of-two-sorted-arrays", imp: true },
-                { num: 24, title: "Shortest Subarray with Sum at Least K", diff: "Hard", pattern: "Sliding Window / Deque", slug: "shortest-subarray-with-sum-at-least-k", imp: true }
+                { num: 24, title: "Shortest Subarray with Sum at Least K", diff: "Hard", pattern: "Sliding Window / Deque", slug: "shortest-subarray-with-sum-at-least-k", imp: true },
+                { num: 25, title: "Running Sum of 1D Array", diff: "Easy", pattern: "Prefix Sum", slug: "running-sum-of-1d-array" },
+                { num: 26, title: "Continuous Subarray Sum", diff: "Medium", pattern: "Prefix Sum / Hash Map / Modulo", slug: "continuous-subarray-sum" },
+                { num: 27, title: "Koko Eating Bananas", diff: "Medium", pattern: "Binary Search on Answer", slug: "koko-eating-bananas" }
             ],
             "Matrices": [
                 { num: 1, title: "Spiral Matrix", diff: "Medium", pattern: "Matrix Traversal", slug: "spiral-matrix" },
@@ -380,7 +383,9 @@
                 { num: 9, title: "House Robber", diff: "Medium", pattern: "1D DP", slug: "house-robber" },
                 { num: 10, title: "Longest Increasing Subsequence — LC 300", diff: "Medium", pattern: "1D DP / Binary Search (Patience Sorting)", slug: "longest-increasing-subsequence", imp: true },
                 { num: 11, title: "Longest Palindromic Subsequence — LC 516", diff: "Medium", pattern: "2D DP / LCS Pattern", slug: "longest-palindromic-subsequence", imp: true },
-                { num: 12, title: "Longest Common Subsequence — LC 1143", diff: "Medium", pattern: "2D DP / String DP", slug: "longest-common-subsequence", imp: true }
+                { num: 12, title: "Longest Common Subsequence — LC 1143", diff: "Medium", pattern: "2D DP / String DP", slug: "longest-common-subsequence", imp: true },
+                { num: 13, title: "Edit Distance", diff: "Medium", pattern: "2D DP / String DP", slug: "edit-distance" },
+                { num: 14, title: "Word Break", diff: "Medium", pattern: "1D DP / Hash Set", slug: "word-break" }
             ],
             "Greedy": [
                 { num: 1, title: "Best Time to Buy and Sell Stock", diff: "Easy", pattern: "Greedy / Array", slug: "best-time-to-buy-and-sell-stock", imp: true },
