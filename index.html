@@ -67,7 +67,7 @@
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold uppercase tracking-wider mb-2">
                         <span>Curated Interview Roadmap</span>
                         <span>•</span>
-                        <span id="total-count-badge">115 Problems</span>
+                        <span id="total-count-badge">111 Problems</span>
                     </div>
                     <h1 class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 tracking-tight">
                         DSA Master Preparation Guide
@@ -102,7 +102,7 @@
                                 <h2 class="text-base font-semibold text-gray-200">Overall Progress</h2>
                                 <p class="text-xs text-gray-400 mt-0.5" id="imp-progress-text">0 / 0 ⭐ Imp solved</p>
                             </div>
-                            <span id="progress-text" class="text-indigo-400 font-bold font-mono text-lg">0 / 115 (0%)</span>
+                            <span id="progress-text" class="text-indigo-400 font-bold font-mono text-lg">0 / 111 (0%)</span>
                         </div>
                         <div class="w-full bg-gray-700/80 rounded-full h-3.5 overflow-hidden p-0.5 border border-gray-600/40">
                             <div id="progress-bar" class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 h-full rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
@@ -244,16 +244,16 @@
                 </table>
             </div>
 
-            <!-- Empty State when no problems match filters -->
+            <!-- Empty State when section is empty or no problems match filters -->
             <div id="empty-state" class="hidden flex-col items-center justify-center py-16 px-4 text-center">
                 <div class="w-12 h-12 rounded-full bg-gray-700/50 flex items-center justify-center text-gray-400 mb-3">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                 </div>
-                <p class="text-gray-300 font-medium mb-1">No matching problems found</p>
-                <p class="text-gray-500 text-sm mb-4">Try clearing your search query or adjusting the active filters.</p>
-                <button onclick="resetAllFilters()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors">
+                <p id="empty-state-title" class="text-gray-300 font-medium mb-1">No matching problems found</p>
+                <p id="empty-state-subtitle" class="text-gray-500 text-sm mb-4">Try clearing your search query or adjusting the active filters.</p>
+                <button id="empty-state-reset-btn" onclick="resetAllFilters()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors">
                     Reset Filters
                 </button>
             </div>
@@ -277,7 +277,7 @@
                 <h3 class="text-lg font-bold text-gray-100">Reset All Progress?</h3>
             </div>
             <p class="text-sm text-gray-400 mb-6">
-                This will clear all completed checkboxes across all 8 categories. This action cannot be undone.
+                This will clear all completed checkboxes across all 9 categories. This action cannot be undone.
             </p>
             <div class="flex justify-end gap-3">
                 <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-gray-700 hover:bg-gray-600 text-gray-200 text-sm font-medium transition-colors">
@@ -291,7 +291,7 @@
     </div>
 
     <script>
-        // Complete Data Source with 8 Categories (115 Problems)
+        // Complete Data Source with 9 Categories (111 Problems)
         const dsaData = {
             "Arrays": [
                 { num: 1, title: "Two Sum", diff: "Easy", pattern: "Hash Map", slug: "two-sum" },
@@ -357,19 +357,17 @@
                 { num: 6, title: "Remove Nth Node From End of List", diff: "Medium", pattern: "Fast & Slow Pointers", slug: "remove-nth-node-from-end-of-list" },
                 { num: 7, title: "Merge k Sorted Lists", diff: "Hard", pattern: "Divide & Conquer / Priority Queue", slug: "merge-k-sorted-lists" }
             ],
-            "Trees & Graphs": [
+            "Trees": [
                 { num: 1, title: "Maximum Depth of Binary Tree", diff: "Easy", pattern: "DFS / BFS", slug: "maximum-depth-of-binary-tree" },
-                { num: 2, title: "Cousins in Binary Tree", diff: "Easy", pattern: "BFS / DFS", slug: "cousins-in-binary-tree" },
-                { num: 3, title: "Number of Islands", diff: "Medium", pattern: "DFS / BFS / Union Find", slug: "number-of-islands", imp: true },
-                { num: 4, title: "Friend Circles", diff: "Medium", pattern: "DFS / Union Find", slug: "friend-circles", imp: true },
-                { num: 5, title: "Validate Binary Search Tree", diff: "Medium", pattern: "DFS / Inorder Traversal", slug: "validate-binary-search-tree", imp: true },
-                { num: 6, title: "Recover Binary Search Tree", diff: "Medium", pattern: "DFS / Morris Traversal", slug: "recover-binary-search-tree" },
-                { num: 7, title: "Path with Maximum Gold", diff: "Medium", pattern: "Backtracking / DFS", slug: "path-with-maximum-gold" },
-                { num: 8, title: "Course Schedule", diff: "Medium", pattern: "Topological Sort / Graph", slug: "course-schedule" },
-                { num: 9, title: "Meeting Rooms II", diff: "Medium", pattern: "Sorting / Priority Queue (Line Sweep)", slug: "meeting-rooms-ii" },
-                { num: 10, title: "K Closest Points to Origin", diff: "Medium", pattern: "Heap / Quickselect", slug: "k-closest-points-to-origin" },
-                { num: 11, title: "Reconstruct Itinerary", diff: "Hard", pattern: "Eulerian Path / DFS", slug: "reconstruct-itinerary" },
-                { num: 12, title: "Shortest Distance from All Buildings", diff: "Hard", pattern: "BFS", slug: "shortest-distance-from-all-buildings" }
+                { num: 2, title: "Binary Tree Level Order Traversal", diff: "Medium", pattern: "BFS / Queue", slug: "binary-tree-level-order-traversal" },
+                { num: 3, title: "Lowest Common Ancestor of a BST", diff: "Medium", pattern: "BST Property / DFS", slug: "lowest-common-ancestor-of-a-binary-search-tree" },
+                { num: 4, title: "Validate Binary Search Tree", diff: "Medium", pattern: "DFS / Inorder Traversal", slug: "validate-binary-search-tree" }
+            ],
+            "Graphs": [
+                { num: 1, title: "Number of Islands", diff: "Medium", pattern: "DFS / BFS / Union Find", slug: "number-of-islands" },
+                { num: 2, title: "Rotting Oranges", diff: "Medium", pattern: "Multi-source BFS", slug: "rotting-oranges" },
+                { num: 3, title: "Course Schedule", diff: "Medium", pattern: "Topological Sort / Graph", slug: "course-schedule" },
+                { num: 4, title: "Number of Provinces", diff: "Medium", pattern: "DFS / BFS / Union Find", slug: "number-of-provinces" }
             ],
             "Dynamic Programming (DP)": [
                 { num: 1, title: "Climbing Stairs", diff: "Easy", pattern: "Fibonacci / 1D DP", slug: "climbing-stairs", imp: true },
@@ -553,8 +551,22 @@
                 filteredBadge.classList.add('hidden');
             }
 
-            // Show Empty State if nothing matches
+            // Show Empty State if category is empty or nothing matches filters
             if (filteredProblems.length === 0) {
+                const emptyTitle = document.getElementById('empty-state-title');
+                const emptySubtitle = document.getElementById('empty-state-subtitle');
+                const emptyResetBtn = document.getElementById('empty-state-reset-btn');
+
+                if (problems.length === 0) {
+                    emptyTitle.textContent = `No problems in ${category} yet`;
+                    emptySubtitle.textContent = 'Add problems to this section whenever you are ready.';
+                    emptyResetBtn.classList.add('hidden');
+                } else {
+                    emptyTitle.textContent = 'No matching problems found';
+                    emptySubtitle.textContent = 'Try clearing your search query or adjusting the active filters.';
+                    emptyResetBtn.classList.remove('hidden');
+                }
+
                 emptyState.classList.remove('hidden');
                 emptyState.classList.add('flex');
                 return;
