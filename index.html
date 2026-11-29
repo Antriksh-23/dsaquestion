@@ -67,7 +67,7 @@
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold uppercase tracking-wider mb-2">
                         <span>Curated Interview Roadmap</span>
                         <span>•</span>
-                        <span id="total-count-badge">117 Problems</span>
+                        <span id="total-count-badge">123 Problems</span>
                     </div>
                     <h1 class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 tracking-tight">
                         DSA Master Preparation Guide
@@ -102,7 +102,7 @@
                                 <h2 class="text-base font-semibold text-gray-200">Overall Progress</h2>
                                 <p class="text-xs text-gray-400 mt-0.5" id="imp-progress-text">0 / 0 ⭐ Imp solved</p>
                             </div>
-                            <span id="progress-text" class="text-indigo-400 font-bold font-mono text-lg">0 / 117 (0%)</span>
+                            <span id="progress-text" class="text-indigo-400 font-bold font-mono text-lg">0 / 123 (0%)</span>
                         </div>
                         <div class="w-full bg-gray-700/80 rounded-full h-3.5 overflow-hidden p-0.5 border border-gray-600/40">
                             <div id="progress-bar" class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 h-full rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
@@ -277,7 +277,7 @@
                 <h3 class="text-lg font-bold text-gray-100">Reset All Progress?</h3>
             </div>
             <p class="text-sm text-gray-400 mb-6">
-                This will clear all completed checkboxes across all 9 categories. This action cannot be undone.
+                This will clear all completed checkboxes across all 11 categories. This action cannot be undone.
             </p>
             <div class="flex justify-end gap-3">
                 <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-gray-700 hover:bg-gray-600 text-gray-200 text-sm font-medium transition-colors">
@@ -291,7 +291,7 @@
     </div>
 
     <script>
-        // Complete Data Source with 9 Categories (117 Problems)
+        // Complete Data Source with 11 Categories (123 Problems)
         const dsaData = {
             "Arrays": [
                 { num: 1, title: "Two Sum", diff: "Easy", pattern: "Hash Map", slug: "two-sum" },
@@ -300,27 +300,31 @@
                 { num: 4, title: "Find Pivot Index", diff: "Easy", pattern: "Prefix Sum", slug: "find-pivot-index" },
                 { num: 5, title: "Merge Sorted Array", diff: "Easy", pattern: "Two Pointers", slug: "merge-sorted-array" },
                 { num: 6, title: "Maximum Product of Three Numbers", diff: "Easy", pattern: "Math / Sorting", slug: "maximum-product-of-three-numbers" },
-                { num: 7, title: "Minimum Size Subarray Sum", diff: "Medium", pattern: "Sliding Window", slug: "minimum-size-subarray-sum", imp: true },
-                { num: 8, title: "Container With Most Water", diff: "Medium", pattern: "Two Pointers", slug: "container-with-most-water", imp: true },
-                { num: 9, title: "Subarray Sum Equals K — LC 560", diff: "Medium", pattern: "Prefix Sum / Hash Map", slug: "subarray-sum-equals-k", imp: true },
-                { num: 10, title: "Find First and Last Position of Element in Sorted Array (First / Last Index Occurrence) — LC 34", diff: "Medium", pattern: "Binary Search", slug: "find-first-and-last-position-of-element-in-sorted-array", imp: true },
-                { num: 11, title: "Maximum Product Subarray — LC 152", diff: "Medium", pattern: "Kadane's Algorithm / DP", slug: "maximum-product-subarray", imp: true },
-                { num: 12, title: "K-diff Pairs in an Array", diff: "Medium", pattern: "Hash Map / Two Pointers", slug: "k-diff-pairs-in-an-array", imp: true },
-                { num: 13, title: "Product of Array Except Self", diff: "Medium", pattern: "Prefix & Suffix Arrays", slug: "product-of-array-except-self" },
-                { num: 14, title: "Find Minimum in Rotated Sorted Array", diff: "Medium", pattern: "Binary Search", slug: "find-minimum-in-rotated-sorted-array" },
-                { num: 15, title: "Search in Rotated Sorted Array", diff: "Medium", pattern: "Binary Search", slug: "search-in-rotated-sorted-array" },
-                { num: 16, title: "Maximum Subarray", diff: "Medium", pattern: "Kadane's Algorithm", slug: "maximum-subarray" },
-                { num: 17, title: "Kth Largest Element", diff: "Medium", pattern: "Quickselect / Heap", slug: "kth-largest-element-in-an-array" },
-                { num: 18, title: "3Sum Closest", diff: "Medium", pattern: "Two Pointers", slug: "3sum-closest" },
-                { num: 19, title: "Rotate Array", diff: "Medium", pattern: "Math / Reversal", slug: "rotate-array" },
-                { num: 20, title: "Peak Index in a Mountain Array", diff: "Medium", pattern: "Binary Search", slug: "peak-index-in-a-mountain-array" },
-                { num: 21, title: "Sliding Window Maximum (Find Maximum Element in a Slide) — LC 239", diff: "Hard", pattern: "Sliding Window / Monotonic Deque", slug: "sliding-window-maximum", imp: true },
-                { num: 22, title: "Trapping Rainwater", diff: "Hard", pattern: "Two Pointers / Monotonic Stack", slug: "trapping-rain-water", imp: true },
-                { num: 23, title: "Median of Two Sorted Arrays", diff: "Hard", pattern: "Binary Search", slug: "median-of-two-sorted-arrays", imp: true },
-                { num: 24, title: "Shortest Subarray with Sum at Least K", diff: "Hard", pattern: "Sliding Window / Deque", slug: "shortest-subarray-with-sum-at-least-k", imp: true },
-                { num: 25, title: "Running Sum of 1D Array", diff: "Easy", pattern: "Prefix Sum", slug: "running-sum-of-1d-array" },
-                { num: 26, title: "Continuous Subarray Sum", diff: "Medium", pattern: "Prefix Sum / Hash Map / Modulo", slug: "continuous-subarray-sum" },
-                { num: 27, title: "Koko Eating Bananas", diff: "Medium", pattern: "Binary Search on Answer", slug: "koko-eating-bananas" }
+                { num: 7, title: "Container With Most Water", diff: "Medium", pattern: "Two Pointers", slug: "container-with-most-water", imp: true },
+                { num: 8, title: "Subarray Sum Equals K — LC 560", diff: "Medium", pattern: "Prefix Sum / Hash Map", slug: "subarray-sum-equals-k", imp: true },
+                { num: 9, title: "Find First and Last Position of Element in Sorted Array (First / Last Index Occurrence) — LC 34", diff: "Medium", pattern: "Binary Search", slug: "find-first-and-last-position-of-element-in-sorted-array", imp: true },
+                { num: 10, title: "Maximum Product Subarray — LC 152", diff: "Medium", pattern: "Kadane's Algorithm / DP", slug: "maximum-product-subarray", imp: true },
+                { num: 11, title: "K-diff Pairs in an Array", diff: "Medium", pattern: "Hash Map / Two Pointers", slug: "k-diff-pairs-in-an-array", imp: true },
+                { num: 12, title: "Product of Array Except Self", diff: "Medium", pattern: "Prefix & Suffix Arrays", slug: "product-of-array-except-self" },
+                { num: 13, title: "Find Minimum in Rotated Sorted Array", diff: "Medium", pattern: "Binary Search", slug: "find-minimum-in-rotated-sorted-array" },
+                { num: 14, title: "Search in Rotated Sorted Array", diff: "Medium", pattern: "Binary Search", slug: "search-in-rotated-sorted-array" },
+                { num: 15, title: "Maximum Subarray", diff: "Medium", pattern: "Kadane's Algorithm", slug: "maximum-subarray" },
+                { num: 16, title: "Kth Largest Element", diff: "Medium", pattern: "Quickselect / Heap", slug: "kth-largest-element-in-an-array" },
+                { num: 17, title: "3Sum Closest", diff: "Medium", pattern: "Two Pointers", slug: "3sum-closest" },
+                { num: 18, title: "Rotate Array", diff: "Medium", pattern: "Math / Reversal", slug: "rotate-array" },
+                { num: 19, title: "Peak Index in a Mountain Array", diff: "Medium", pattern: "Binary Search", slug: "peak-index-in-a-mountain-array" },
+                { num: 20, title: "Trapping Rainwater", diff: "Hard", pattern: "Two Pointers / Monotonic Stack", slug: "trapping-rain-water", imp: true },
+                { num: 21, title: "Median of Two Sorted Arrays", diff: "Hard", pattern: "Binary Search", slug: "median-of-two-sorted-arrays", imp: true },
+                { num: 22, title: "Running Sum of 1D Array", diff: "Easy", pattern: "Prefix Sum", slug: "running-sum-of-1d-array" },
+                { num: 23, title: "Continuous Subarray Sum", diff: "Medium", pattern: "Prefix Sum / Hash Map / Modulo", slug: "continuous-subarray-sum" },
+                { num: 24, title: "Koko Eating Bananas", diff: "Medium", pattern: "Binary Search on Answer", slug: "koko-eating-bananas" }
+            ],
+            "Sliding Window": [
+                { num: 1, title: "Longest Substring Without Repeating Characters — LC 3", diff: "Medium", pattern: "Sliding Window / Hash Map", slug: "longest-substring-without-repeating-characters", imp: true },
+                { num: 2, title: "Minimum Size Subarray Sum — LC 209", diff: "Medium", pattern: "Sliding Window", slug: "minimum-size-subarray-sum", imp: true },
+                { num: 3, title: "Sliding Window Maximum — LC 239", diff: "Hard", pattern: "Sliding Window / Monotonic Deque", slug: "sliding-window-maximum", imp: true },
+                { num: 4, title: "Max Consecutive Ones III — LC 1004", diff: "Medium", pattern: "Sliding Window / Two Pointers", slug: "max-consecutive-ones-iii" },
+                { num: 5, title: "Longest Repeating Character Replacement — LC 424", diff: "Medium", pattern: "Sliding Window / Hash Map", slug: "longest-repeating-character-replacement" }
             ],
             "Matrices": [
                 { num: 1, title: "Spiral Matrix", diff: "Medium", pattern: "Matrix Traversal", slug: "spiral-matrix" },
@@ -398,6 +402,12 @@
                 { num: 7, title: "Jump Game II — LC 45", diff: "Medium", pattern: "Greedy / BFS", slug: "jump-game-ii", imp: true },
                 { num: 8, title: "Non-overlapping Intervals — LC 435", diff: "Medium", pattern: "Greedy / Interval Sorting", slug: "non-overlapping-intervals", imp: true },
                 { num: 9, title: "Merge Intervals", diff: "Medium", pattern: "Greedy / Interval Sorting", slug: "merge-intervals", imp: true }
+            ],
+            "Bit Manipulation": [
+                { num: 1, title: "Single Number — LC 136", diff: "Easy", pattern: "Bit Manipulation / XOR", slug: "single-number" },
+                { num: 2, title: "Maximum XOR of Two Numbers — LC 421", diff: "Medium", pattern: "Bit Manipulation / Trie", slug: "maximum-xor-of-two-numbers-in-an-array" },
+                { num: 3, title: "Counting Bits", diff: "Easy", pattern: "Bit Manipulation / 1D DP", slug: "counting-bits" },
+                { num: 4, title: "Count Number of Maximum Bitwise-OR Subsets", diff: "Medium", pattern: "Bit Manipulation / Backtracking", slug: "count-number-of-maximum-bitwise-or-subsets" }
             ],
             "Math, Design, & Others": [
                 { num: 1, title: "Design HashMap", diff: "Easy", pattern: "Hash Table Design", slug: "design-hashmap", imp: true },
