@@ -67,7 +67,7 @@
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold uppercase tracking-wider mb-2">
                         <span>Curated Interview Roadmap</span>
                         <span>•</span>
-                        <span id="total-count-badge">115 Problems</span>
+                        <span id="total-count-badge">139 Problems</span>
                     </div>
                     <h1 class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 tracking-tight">
                         DSA Master Preparation Guide
@@ -102,7 +102,7 @@
                                 <h2 class="text-base font-semibold text-gray-200">Overall Progress</h2>
                                 <p class="text-xs text-gray-400 mt-0.5" id="imp-progress-text">0 / 0 ⭐ Imp solved</p>
                             </div>
-                            <span id="progress-text" class="text-indigo-400 font-bold font-mono text-lg">0 / 115 (0%)</span>
+                            <span id="progress-text" class="text-indigo-400 font-bold font-mono text-lg">0 / 139 (0%)</span>
                         </div>
                         <div class="w-full bg-gray-700/80 rounded-full h-3.5 overflow-hidden p-0.5 border border-gray-600/40">
                             <div id="progress-bar" class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 h-full rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
@@ -170,11 +170,11 @@
                 <input 
                     type="text" 
                     id="search-input" 
-                    placeholder="Search problem title or pattern (e.g. 'Sliding Window', 'Knapsack', 'LC 34', 'LC 239')..." 
+                    placeholder="Search problem title or pattern (e.g. 'Sliding Window', 'Knapsack', 'BFS', 'Stack')..." 
                     class="w-full bg-gray-800/90 text-gray-100 placeholder-gray-400 pl-11 pr-10 py-2.5 rounded-xl border border-gray-700 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm transition-all"
                     oninput="handleFilterChange()"
                 >
-                <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-200">
+                <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-200" aria-label="Clear search">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
@@ -277,7 +277,7 @@
                 <h3 class="text-lg font-bold text-gray-100">Reset All Progress?</h3>
             </div>
             <p class="text-sm text-gray-400 mb-6">
-                This will clear all completed checkboxes across all 11 categories. This action cannot be undone.
+                This will clear all completed checkboxes across all 10 categories. This action cannot be undone.
             </p>
             <div class="flex justify-end gap-3">
                 <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-gray-700 hover:bg-gray-600 text-gray-200 text-sm font-medium transition-colors">
@@ -291,150 +291,177 @@
     </div>
 
     <script>
-        // Complete Data Source with 11 Categories (115 Problems)
+        // Complete Data Source with 10 Categories (139 Problems, ordered Easy -> Medium -> Hard)
         const dsaData = {
-            "Arrays": [
-                { num: 1, title: "Two Sum", diff: "Easy", pattern: "Hash Map", slug: "two-sum" },
-                { num: 2, title: "Move Zeroes", diff: "Easy", pattern: "Two Pointers", slug: "move-zeroes" },
-                { num: 3, title: "Height Checker", diff: "Easy", pattern: "Sorting / Counting Sort", slug: "height-checker" },
-                { num: 4, title: "Find Pivot Index", diff: "Easy", pattern: "Prefix Sum", slug: "find-pivot-index" },
-                { num: 5, title: "Merge Sorted Array", diff: "Easy", pattern: "Two Pointers", slug: "merge-sorted-array" },
-                { num: 6, title: "Maximum Product of Three Numbers", diff: "Easy", pattern: "Math / Sorting", slug: "maximum-product-of-three-numbers" },
-                { num: 7, title: "Container With Most Water", diff: "Medium", pattern: "Two Pointers", slug: "container-with-most-water", imp: true },
-                { num: 8, title: "Subarray Sum Equals K — LC 560", diff: "Medium", pattern: "Prefix Sum / Hash Map", slug: "subarray-sum-equals-k", imp: true },
-                { num: 9, title: "Find First and Last Position of Element in Sorted Array (First / Last Index Occurrence) — LC 34", diff: "Medium", pattern: "Binary Search", slug: "find-first-and-last-position-of-element-in-sorted-array", imp: true },
-                { num: 10, title: "Maximum Product Subarray — LC 152", diff: "Medium", pattern: "Kadane's Algorithm / DP", slug: "maximum-product-subarray", imp: true },
-                { num: 11, title: "K-diff Pairs in an Array", diff: "Medium", pattern: "Hash Map / Two Pointers", slug: "k-diff-pairs-in-an-array", imp: true },
-                { num: 12, title: "Product of Array Except Self", diff: "Medium", pattern: "Prefix & Suffix Arrays", slug: "product-of-array-except-self" },
-                { num: 13, title: "Find Minimum in Rotated Sorted Array", diff: "Medium", pattern: "Binary Search", slug: "find-minimum-in-rotated-sorted-array" },
-                { num: 14, title: "Search in Rotated Sorted Array", diff: "Medium", pattern: "Binary Search", slug: "search-in-rotated-sorted-array" },
-                { num: 15, title: "Maximum Subarray", diff: "Medium", pattern: "Kadane's Algorithm", slug: "maximum-subarray" },
-                { num: 16, title: "Kth Largest Element", diff: "Medium", pattern: "Quickselect / Heap", slug: "kth-largest-element-in-an-array" },
-                { num: 17, title: "3Sum Closest", diff: "Medium", pattern: "Two Pointers", slug: "3sum-closest" },
-                { num: 18, title: "Rotate Array", diff: "Medium", pattern: "Math / Reversal", slug: "rotate-array" },
-                { num: 19, title: "Peak Index in a Mountain Array", diff: "Medium", pattern: "Binary Search", slug: "peak-index-in-a-mountain-array" },
-                { num: 20, title: "Trapping Rainwater", diff: "Hard", pattern: "Two Pointers / Monotonic Stack", slug: "trapping-rain-water", imp: true },
-                { num: 21, title: "Median of Two Sorted Arrays", diff: "Hard", pattern: "Binary Search", slug: "median-of-two-sorted-arrays", imp: true },
-                { num: 22, title: "Running Sum of 1D Array", diff: "Easy", pattern: "Prefix Sum", slug: "running-sum-of-1d-array" },
-                { num: 23, title: "Continuous Subarray Sum", diff: "Medium", pattern: "Prefix Sum / Hash Map / Modulo", slug: "continuous-subarray-sum" },
-                { num: 24, title: "Koko Eating Bananas", diff: "Medium", pattern: "Binary Search on Answer", slug: "koko-eating-bananas" }
+            "Arrays & Hashing": [
+                { num: 1, title: "Two Sum", diff: "Easy", pattern: "Hash Map", slug: "two-sum", imp: true },
+                { num: 2, title: "Contains Duplicate", diff: "Easy", pattern: "Hash Set", slug: "contains-duplicate" },
+                { num: 3, title: "Valid Anagram", diff: "Easy", pattern: "Hash Map / Frequency Count", slug: "valid-anagram" },
+                { num: 4, title: "Majority Element", diff: "Easy", pattern: "Boyer-Moore Voting / Hash Map", slug: "majority-element" },
+                { num: 5, title: "Intersection of Two Arrays", diff: "Easy", pattern: "Hash Set", slug: "intersection-of-two-arrays" },
+                { num: 6, title: "Running Sum of 1D Array", diff: "Easy", pattern: "Prefix Sum", slug: "running-sum-of-1d-array" },
+                { num: 7, title: "Find Pivot Index", diff: "Easy", pattern: "Prefix Sum", slug: "find-pivot-index" },
+                { num: 8, title: "Isomorphic Strings", diff: "Easy", pattern: "Hash Map (Bijection)", slug: "isomorphic-strings" },
+                { num: 9, title: "Word Pattern", diff: "Easy", pattern: "Hash Map (Bijection)", slug: "word-pattern" },
+                { num: 10, title: "Group Anagrams", diff: "Medium", pattern: "Hash Map / Sorting", slug: "group-anagrams", imp: true },
+                { num: 11, title: "Top K Frequent Elements", diff: "Medium", pattern: "Bucket Sort / Heap", slug: "top-k-frequent-elements", imp: true },
+                { num: 12, title: "Product of Array Except Self", diff: "Medium", pattern: "Prefix & Suffix Products", slug: "product-of-array-except-self", imp: true },
+                { num: 13, title: "Valid Sudoku", diff: "Medium", pattern: "Hash Set / Matrix", slug: "valid-sudoku" },
+                { num: 14, title: "Longest Consecutive Sequence", diff: "Medium", pattern: "Hash Set", slug: "longest-consecutive-sequence", imp: true },
+                { num: 15, title: "Subarray Sum Equals K", diff: "Medium", pattern: "Prefix Sum / Hash Map", slug: "subarray-sum-equals-k", imp: true }
+            ],
+            "Two Pointers": [
+                { num: 1, title: "Valid Palindrome", diff: "Easy", pattern: "Two Pointers", slug: "valid-palindrome" },
+                { num: 2, title: "Remove Duplicates from Sorted Array", diff: "Easy", pattern: "Slow & Fast Pointers", slug: "remove-duplicates-from-sorted-array" },
+                { num: 3, title: "Move Zeroes", diff: "Easy", pattern: "Slow & Fast Pointers", slug: "move-zeroes" },
+                { num: 4, title: "Reverse String", diff: "Easy", pattern: "Two Pointers", slug: "reverse-string" },
+                { num: 5, title: "Squares of a Sorted Array", diff: "Easy", pattern: "Two Pointers", slug: "squares-of-a-sorted-array" },
+                { num: 6, title: "Two Sum II - Input Array Is Sorted", diff: "Medium", pattern: "Two Pointers", slug: "two-sum-ii-input-array-is-sorted" },
+                { num: 7, title: "3Sum", diff: "Medium", pattern: "Sorting / Two Pointers", slug: "3sum", imp: true },
+                { num: 8, title: "4Sum", diff: "Medium", pattern: "Sorting / Two Pointers", slug: "4sum" },
+                { num: 9, title: "Container With Most Water", diff: "Medium", pattern: "Two Pointers / Greedy", slug: "container-with-most-water", imp: true },
+                { num: 10, title: "Trapping Rain Water", diff: "Hard", pattern: "Two Pointers / Monotonic Stack", slug: "trapping-rain-water", imp: true }
             ],
             "Sliding Window": [
-                { num: 1, title: "Longest Substring Without Repeating Characters — LC 3", diff: "Medium", pattern: "Sliding Window / Hash Map", slug: "longest-substring-without-repeating-characters", imp: true },
-                { num: 2, title: "Minimum Size Subarray Sum — LC 209", diff: "Medium", pattern: "Sliding Window", slug: "minimum-size-subarray-sum", imp: true },
-                { num: 3, title: "Sliding Window Maximum — LC 239", diff: "Hard", pattern: "Sliding Window / Monotonic Deque", slug: "sliding-window-maximum", imp: true },
-                { num: 4, title: "Max Consecutive Ones III — LC 1004", diff: "Medium", pattern: "Sliding Window / Two Pointers", slug: "max-consecutive-ones-iii" },
-                { num: 5, title: "Longest Repeating Character Replacement — LC 424", diff: "Medium", pattern: "Sliding Window / Hash Map", slug: "longest-repeating-character-replacement" },
-                { num: 6, title: "Max Sum Subarray of Size K", diff: "Easy", pattern: "Fixed-Size Sliding Window", slug: "max-sum-subarray-of-size-k" },
-                { num: 7, title: "Shortest Subarray with Sum at Least K — LC 862", diff: "Hard", pattern: "Sliding Window / Deque", slug: "shortest-subarray-with-sum-at-least-k", imp: true }
+                { num: 1, title: "Best Time to Buy and Sell Stock", diff: "Easy", pattern: "Sliding Window / Greedy", slug: "best-time-to-buy-and-sell-stock", imp: true },
+                { num: 2, title: "Longest Substring Without Repeating Characters", diff: "Medium", pattern: "Sliding Window / Hash Map", slug: "longest-substring-without-repeating-characters", imp: true },
+                { num: 3, title: "Longest Repeating Character Replacement", diff: "Medium", pattern: "Sliding Window / Frequency Array", slug: "longest-repeating-character-replacement" },
+                { num: 4, title: "Permutation in String", diff: "Medium", pattern: "Fixed Sliding Window / Frequency Map", slug: "permutation-in-string" },
+                { num: 5, title: "Minimum Size Subarray Sum", diff: "Medium", pattern: "Variable Sliding Window", slug: "minimum-size-subarray-sum", imp: true },
+                { num: 6, title: "Find All Anagrams in a String", diff: "Medium", pattern: "Fixed Sliding Window / Frequency Map", slug: "find-all-anagrams-in-a-string" },
+                { num: 7, title: "Max Consecutive Ones III", diff: "Medium", pattern: "Sliding Window / Two Pointers", slug: "max-consecutive-ones-iii" },
+                { num: 8, title: "Fruit Into Baskets", diff: "Medium", pattern: "Sliding Window / Hash Map", slug: "fruit-into-baskets" },
+                { num: 9, title: "Minimum Window Substring", diff: "Hard", pattern: "Sliding Window / Hash Map", slug: "minimum-window-substring", imp: true },
+                { num: 10, title: "Sliding Window Maximum", diff: "Hard", pattern: "Sliding Window / Monotonic Deque", slug: "sliding-window-maximum", imp: true }
             ],
-            "Matrices": [
-                { num: 1, title: "Spiral Matrix", diff: "Medium", pattern: "Matrix Traversal", slug: "spiral-matrix" },
-                { num: 2, title: "Search a 2D Matrix II", diff: "Medium", pattern: "Binary Search / Matrix", slug: "search-a-2d-matrix-ii" },
-                { num: 3, title: "Game of Life", diff: "Medium", pattern: "Matrix / State Simulation", slug: "game-of-life" }
-            ],
-            "Strings": [
-                { num: 1, title: "First Unique Character in a String", diff: "Easy", pattern: "Hash Map / Counting", slug: "first-unique-character-in-a-string", imp: true },
-                { num: 2, title: "Reverse String", diff: "Easy", pattern: "Two Pointers", slug: "reverse-string" },
-                { num: 3, title: "Valid Anagram", diff: "Easy", pattern: "Hash Map / Counting", slug: "valid-anagram" },
-                { num: 4, title: "Longest Common Prefix", diff: "Easy", pattern: "String / Trie", slug: "longest-common-prefix" },
-                { num: 5, title: "Valid Palindrome", diff: "Easy", pattern: "Two Pointers", slug: "valid-palindrome" },
-                { num: 6, title: "Longest Palindromic Substring", diff: "Medium", pattern: "Expand Around Center / DP", slug: "longest-palindromic-substring" },
-                { num: 7, title: "Group Anagrams", diff: "Medium", pattern: "Hash Map / Sorting", slug: "group-anagrams" },
-                { num: 8, title: "String to Integer (atoi)", diff: "Medium", pattern: "Parsing / Math", slug: "string-to-integer-atoi" }
+            "Stacks & Queues": [
+                { num: 1, title: "Valid Parentheses", diff: "Easy", pattern: "Stack", slug: "valid-parentheses", imp: true },
+                { num: 2, title: "Implement Queue using Stacks", diff: "Easy", pattern: "Stack / Queue Design", slug: "implement-queue-using-stacks" },
+                { num: 3, title: "Implement Stack using Queues", diff: "Easy", pattern: "Queue / Stack Design", slug: "implement-stack-using-queues" },
+                { num: 4, title: "Next Greater Element I", diff: "Easy", pattern: "Monotonic Stack / Hash Map", slug: "next-greater-element-i" },
+                { num: 5, title: "Min Stack", diff: "Medium", pattern: "Stack Design", slug: "min-stack", imp: true },
+                { num: 6, title: "Evaluate Reverse Polish Notation", diff: "Medium", pattern: "Stack", slug: "evaluate-reverse-polish-notation" },
+                { num: 7, title: "Daily Temperatures", diff: "Medium", pattern: "Monotonic Stack", slug: "daily-temperatures", imp: true },
+                { num: 8, title: "Car Fleet", diff: "Medium", pattern: "Monotonic Stack / Sorting", slug: "car-fleet" },
+                { num: 9, title: "Next Greater Element II", diff: "Medium", pattern: "Monotonic Stack / Circular Array", slug: "next-greater-element-ii" },
+                { num: 10, title: "Decode String", diff: "Medium", pattern: "Stack / String Parsing", slug: "decode-string" },
+                { num: 11, title: "Asteroid Collision", diff: "Medium", pattern: "Stack / Simulation", slug: "asteroid-collision" },
+                { num: 12, title: "Largest Rectangle in Histogram", diff: "Hard", pattern: "Monotonic Stack", slug: "largest-rectangle-in-histogram", imp: true }
             ],
             "Linked Lists": [
-                { num: 1, title: "Linked List Cycle", diff: "Easy", pattern: "Fast & Slow Pointers", slug: "linked-list-cycle" },
-                { num: 2, title: "Reverse Linked List", diff: "Easy", pattern: "Pointer Manipulation", slug: "reverse-linked-list" },
-                { num: 3, title: "Delete Node in a Linked List", diff: "Easy", pattern: "Pointer Manipulation", slug: "delete-node-in-a-linked-list" },
-                { num: 4, title: "Middle of the Linked List", diff: "Easy", pattern: "Fast & Slow Pointers", slug: "middle-of-the-linked-list" },
-                { num: 5, title: "Add Two Numbers II", diff: "Medium", pattern: "Stack / Linked List Reversal", slug: "add-two-numbers-ii" },
-                { num: 6, title: "Remove Nth Node From End of List", diff: "Medium", pattern: "Fast & Slow Pointers", slug: "remove-nth-node-from-end-of-list" },
-                { num: 7, title: "Merge k Sorted Lists", diff: "Hard", pattern: "Divide & Conquer / Priority Queue", slug: "merge-k-sorted-lists" }
+                { num: 1, title: "Reverse Linked List", diff: "Easy", pattern: "Pointer Manipulation", slug: "reverse-linked-list", imp: true },
+                { num: 2, title: "Merge Two Sorted Lists", diff: "Easy", pattern: "Two Pointers / Dummy Node", slug: "merge-two-sorted-lists", imp: true },
+                { num: 3, title: "Linked List Cycle", diff: "Easy", pattern: "Fast & Slow Pointers", slug: "linked-list-cycle", imp: true },
+                { num: 4, title: "Palindrome Linked List", diff: "Easy", pattern: "Fast & Slow Pointers / Reversal", slug: "palindrome-linked-list" },
+                { num: 5, title: "Intersection of Two Linked Lists", diff: "Easy", pattern: "Two Pointers", slug: "intersection-of-two-linked-lists" },
+                { num: 6, title: "Linked List Cycle II", diff: "Medium", pattern: "Floyd's Cycle Detection", slug: "linked-list-cycle-ii" },
+                { num: 7, title: "Reorder List", diff: "Medium", pattern: "Fast & Slow Pointers / Merge", slug: "reorder-list" },
+                { num: 8, title: "Remove Nth Node From End of List", diff: "Medium", pattern: "Two Pointers", slug: "remove-nth-node-from-end-of-list", imp: true },
+                { num: 9, title: "Add Two Numbers", diff: "Medium", pattern: "Linked List / Math", slug: "add-two-numbers", imp: true },
+                { num: 10, title: "Copy List with Random Pointer", diff: "Medium", pattern: "Hash Map / Interweaving Nodes", slug: "copy-list-with-random-pointer" },
+                { num: 11, title: "Sort List", diff: "Medium", pattern: "Merge Sort / Linked List", slug: "sort-list" },
+                { num: 12, title: "Merge k Sorted Lists", diff: "Hard", pattern: "Min Heap / Divide & Conquer", slug: "merge-k-sorted-lists", imp: true }
+            ],
+            "Binary Search": [
+                { num: 1, title: "Binary Search", diff: "Easy", pattern: "Classic Binary Search", slug: "binary-search" },
+                { num: 2, title: "Search Insert Position", diff: "Easy", pattern: "Lower Bound Binary Search", slug: "search-insert-position" },
+                { num: 3, title: "Sqrt(x)", diff: "Easy", pattern: "Binary Search on Answer", slug: "sqrtx" },
+                { num: 4, title: "Search in Rotated Sorted Array", diff: "Medium", pattern: "Modified Binary Search", slug: "search-in-rotated-sorted-array", imp: true },
+                { num: 5, title: "Find Minimum in Rotated Sorted Array", diff: "Medium", pattern: "Modified Binary Search", slug: "find-minimum-in-rotated-sorted-array", imp: true },
+                { num: 6, title: "Search a 2D Matrix", diff: "Medium", pattern: "2D Binary Search", slug: "search-a-2d-matrix" },
+                { num: 7, title: "Koko Eating Bananas", diff: "Medium", pattern: "Binary Search on Answer", slug: "koko-eating-bananas", imp: true },
+                { num: 8, title: "Capacity To Ship Packages Within D Days", diff: "Medium", pattern: "Binary Search on Answer", slug: "capacity-to-ship-packages-within-d-days" },
+                { num: 9, title: "Time Based Key-Value Store", diff: "Medium", pattern: "Hash Map + Binary Search", slug: "time-based-key-value-store" },
+                { num: 10, title: "Find Peak Element", diff: "Medium", pattern: "Binary Search", slug: "find-peak-element" },
+                { num: 11, title: "Find First and Last Position of Element in Sorted Array", diff: "Medium", pattern: "Lower & Upper Bound Binary Search", slug: "find-first-and-last-position-of-element-in-sorted-array", imp: true },
+                { num: 12, title: "Median of Two Sorted Arrays", diff: "Hard", pattern: "Binary Search on Partition", slug: "median-of-two-sorted-arrays", imp: true }
+            ],
+            "Recursion & Backtracking": [
+                { num: 1, title: "Fibonacci Number", diff: "Easy", pattern: "Recursion / Memoization", slug: "fibonacci-number" },
+                { num: 2, title: "Pow(x, n)", diff: "Medium", pattern: "Binary Exponentiation / Recursion", slug: "powx-n" },
+                { num: 3, title: "Subsets", diff: "Medium", pattern: "Backtracking (Include/Exclude)", slug: "subsets", imp: true },
+                { num: 4, title: "Subsets II", diff: "Medium", pattern: "Backtracking / Duplicate Skipping", slug: "subsets-ii" },
+                { num: 5, title: "Permutations", diff: "Medium", pattern: "Backtracking", slug: "permutations", imp: true },
+                { num: 6, title: "Permutations II", diff: "Medium", pattern: "Backtracking / Duplicate Skipping", slug: "permutations-ii" },
+                { num: 7, title: "Combination Sum", diff: "Medium", pattern: "Backtracking (Unbounded)", slug: "combination-sum", imp: true },
+                { num: 8, title: "Combination Sum II", diff: "Medium", pattern: "Backtracking / Duplicate Skipping", slug: "combination-sum-ii" },
+                { num: 9, title: "Combination Sum III", diff: "Medium", pattern: "Backtracking", slug: "combination-sum-iii" },
+                { num: 10, title: "Combinations", diff: "Medium", pattern: "Backtracking", slug: "combinations" },
+                { num: 11, title: "Letter Combinations of a Phone Number", diff: "Medium", pattern: "Backtracking", slug: "letter-combinations-of-a-phone-number" },
+                { num: 12, title: "Generate Parentheses", diff: "Medium", pattern: "Backtracking", slug: "generate-parentheses", imp: true },
+                { num: 13, title: "Palindrome Partitioning", diff: "Medium", pattern: "Backtracking / String", slug: "palindrome-partitioning" },
+                { num: 14, title: "Word Search", diff: "Medium", pattern: "Grid DFS / Backtracking", slug: "word-search", imp: true },
+                { num: 15, title: "N-Queens", diff: "Hard", pattern: "Backtracking / Constraint Checking", slug: "n-queens", imp: true },
+                { num: 16, title: "Sudoku Solver", diff: "Hard", pattern: "Backtracking / Matrix", slug: "sudoku-solver" }
             ],
             "Trees": [
-                { num: 1, title: "Maximum Depth of Binary Tree", diff: "Easy", pattern: "DFS / BFS", slug: "maximum-depth-of-binary-tree" },
-                { num: 2, title: "Binary Tree Level Order Traversal", diff: "Medium", pattern: "BFS / Queue", slug: "binary-tree-level-order-traversal" },
-                { num: 3, title: "Lowest Common Ancestor of a BST", diff: "Medium", pattern: "BST Property / DFS", slug: "lowest-common-ancestor-of-a-binary-search-tree" },
-                { num: 4, title: "Validate Binary Search Tree", diff: "Medium", pattern: "DFS / Inorder Traversal", slug: "validate-binary-search-tree" },
-                { num: 5, title: "Diameter of Binary Tree", diff: "Easy", pattern: "DFS / Tree Height", slug: "diameter-of-binary-tree" }
+                { num: 1, title: "Invert Binary Tree", diff: "Easy", pattern: "DFS / BFS", slug: "invert-binary-tree", imp: true },
+                { num: 2, title: "Maximum Depth of Binary Tree", diff: "Easy", pattern: "DFS / BFS", slug: "maximum-depth-of-binary-tree" },
+                { num: 3, title: "Same Tree", diff: "Easy", pattern: "DFS", slug: "same-tree" },
+                { num: 4, title: "Symmetric Tree", diff: "Easy", pattern: "DFS / BFS", slug: "symmetric-tree" },
+                { num: 5, title: "Diameter of Binary Tree", diff: "Easy", pattern: "DFS / Tree Height", slug: "diameter-of-binary-tree", imp: true },
+                { num: 6, title: "Binary Tree Level Order Traversal", diff: "Medium", pattern: "BFS / Queue", slug: "binary-tree-level-order-traversal", imp: true },
+                { num: 7, title: "Validate Binary Search Tree", diff: "Medium", pattern: "DFS / Inorder Traversal", slug: "validate-binary-search-tree", imp: true },
+                { num: 8, title: "Lowest Common Ancestor of a Binary Tree", diff: "Medium", pattern: "DFS / Postorder", slug: "lowest-common-ancestor-of-a-binary-tree", imp: true }
             ],
             "Graphs": [
-                { num: 1, title: "Number of Islands", diff: "Medium", pattern: "DFS / BFS / Union Find", slug: "number-of-islands" },
-                { num: 2, title: "Rotting Oranges", diff: "Medium", pattern: "Multi-source BFS", slug: "rotting-oranges" },
-                { num: 3, title: "Course Schedule", diff: "Medium", pattern: "Topological Sort / Graph", slug: "course-schedule" },
-                { num: 4, title: "Number of Provinces", diff: "Medium", pattern: "DFS / BFS / Union Find", slug: "number-of-provinces" }
+                { num: 1, title: "Number of Islands", diff: "Medium", pattern: "Grid DFS / BFS / Union Find", slug: "number-of-islands", imp: true },
+                { num: 2, title: "Max Area of Island", diff: "Medium", pattern: "Grid DFS / BFS", slug: "max-area-of-island" },
+                { num: 3, title: "Clone Graph", diff: "Medium", pattern: "DFS / BFS / Hash Map", slug: "clone-graph", imp: true },
+                { num: 4, title: "Rotting Oranges", diff: "Medium", pattern: "Multi-source BFS", slug: "rotting-oranges", imp: true },
+                { num: 5, title: "Pacific Atlantic Water Flow", diff: "Medium", pattern: "Multi-source DFS / BFS", slug: "pacific-atlantic-water-flow" },
+                { num: 6, title: "Surrounded Regions", diff: "Medium", pattern: "Boundary DFS / BFS", slug: "surrounded-regions" },
+                { num: 7, title: "Course Schedule", diff: "Medium", pattern: "Topological Sort / Cycle Detection", slug: "course-schedule", imp: true },
+                { num: 8, title: "Course Schedule II", diff: "Medium", pattern: "Topological Sort (Kahn's / DFS)", slug: "course-schedule-ii", imp: true },
+                { num: 9, title: "Redundant Connection", diff: "Medium", pattern: "Union Find (DSU)", slug: "redundant-connection" },
+                { num: 10, title: "Number of Provinces", diff: "Medium", pattern: "DFS / Union Find", slug: "number-of-provinces" },
+                { num: 11, title: "Network Delay Time", diff: "Medium", pattern: "Dijkstra's Algorithm", slug: "network-delay-time", imp: true },
+                { num: 12, title: "Cheapest Flights Within K Stops", diff: "Medium", pattern: "Bellman-Ford / BFS", slug: "cheapest-flights-within-k-stops" },
+                { num: 13, title: "Min Cost to Connect All Points", diff: "Medium", pattern: "MST (Prim's / Kruskal's)", slug: "min-cost-to-connect-all-points" },
+                { num: 14, title: "Is Graph Bipartite?", diff: "Medium", pattern: "Graph Coloring (BFS / DFS)", slug: "is-graph-bipartite" },
+                { num: 15, title: "Shortest Path in Binary Matrix", diff: "Medium", pattern: "8-Directional BFS", slug: "shortest-path-in-binary-matrix" },
+                { num: 16, title: "Evaluate Division", diff: "Medium", pattern: "Weighted Graph DFS / BFS", slug: "evaluate-division" },
+                { num: 17, title: "Accounts Merge", diff: "Medium", pattern: "Union Find / DFS", slug: "accounts-merge" },
+                { num: 18, title: "Word Ladder", diff: "Hard", pattern: "BFS / Shortest Path", slug: "word-ladder", imp: true },
+                { num: 19, title: "Reconstruct Itinerary", diff: "Hard", pattern: "Hierholzer's Algorithm (Eulerian Path)", slug: "reconstruct-itinerary" },
+                { num: 20, title: "Critical Connections in a Network", diff: "Hard", pattern: "Tarjan's Algorithm (Bridges)", slug: "critical-connections-in-a-network" }
             ],
             "Dynamic Programming (DP)": [
                 { num: 1, title: "Climbing Stairs", diff: "Easy", pattern: "Fibonacci / 1D DP", slug: "climbing-stairs", imp: true },
                 { num: 2, title: "Min Cost Climbing Stairs", diff: "Easy", pattern: "1D DP", slug: "min-cost-climbing-stairs" },
-                { num: 3, title: "House Robber", diff: "Medium", pattern: "1D DP", slug: "house-robber" },
+                { num: 3, title: "House Robber", diff: "Medium", pattern: "1D DP", slug: "house-robber", imp: true },
                 { num: 4, title: "House Robber II", diff: "Medium", pattern: "1D DP / Circular Array", slug: "house-robber-ii" },
                 { num: 5, title: "0/1 Knapsack - Maximize profit within a weight limit", diff: "Medium", pattern: "Knapsack pattern (0/1 Knapsack DP)", slug: "0-1-knapsack-problem", imp: true },
                 { num: 6, title: "Subset Sum - Can you form target sum K", diff: "Medium", pattern: "Knapsack pattern (Subset Sum DP)", slug: "subset-sum-problem", imp: true },
                 { num: 7, title: "Partition Equal Subset Sum (Equal Sum Partition) — LC 416", diff: "Medium", pattern: "Knapsack pattern (0/1 Knapsack DP)", slug: "partition-equal-subset-sum", imp: true },
-                { num: 8, title: "Coin Change", diff: "Medium", pattern: "Knapsack DP", slug: "coin-change", imp: true },
-                { num: 9, title: "Coin Change II", diff: "Medium", pattern: "Unbounded Knapsack DP", slug: "coin-change-ii" },
-                { num: 10, title: "Unique Paths", diff: "Medium", pattern: "2D Grid DP / Combinatorics", slug: "unique-paths" },
-                { num: 11, title: "Unique Paths II", diff: "Medium", pattern: "2D Grid DP", slug: "unique-paths-ii" },
-                { num: 12, title: "Minimum Path Sum", diff: "Medium", pattern: "2D Grid DP", slug: "minimum-path-sum", imp: true },
+                { num: 8, title: "Target Sum", diff: "Medium", pattern: "0/1 Knapsack / Subset Sum DP", slug: "target-sum" },
+                { num: 9, title: "Coin Change", diff: "Medium", pattern: "Unbounded Knapsack DP", slug: "coin-change", imp: true },
+                { num: 10, title: "Coin Change II", diff: "Medium", pattern: "Unbounded Knapsack DP", slug: "coin-change-ii" },
+                { num: 11, title: "Word Break", diff: "Medium", pattern: "1D DP / Hash Set", slug: "word-break" },
+                { num: 12, title: "Maximum Product Subarray", diff: "Medium", pattern: "1D DP / Kadane's Variation", slug: "maximum-product-subarray", imp: true },
                 { num: 13, title: "Longest Increasing Subsequence — LC 300", diff: "Medium", pattern: "1D DP / Binary Search (Patience Sorting)", slug: "longest-increasing-subsequence", imp: true },
-                { num: 14, title: "Longest Common Subsequence — LC 1143", diff: "Medium", pattern: "2D DP / String DP", slug: "longest-common-subsequence", imp: true },
-                { num: 15, title: "Longest Palindromic Subsequence — LC 516", diff: "Medium", pattern: "2D DP / LCS Pattern", slug: "longest-palindromic-subsequence", imp: true },
-                { num: 16, title: "Edit Distance", diff: "Medium", pattern: "2D DP / String DP", slug: "edit-distance" },
-                { num: 17, title: "Word Break", diff: "Medium", pattern: "1D DP / Hash Set", slug: "word-break" }
-            ],
-            "Greedy": [
-                { num: 1, title: "Best Time to Buy and Sell Stock", diff: "Easy", pattern: "Greedy / Array", slug: "best-time-to-buy-and-sell-stock", imp: true },
-                { num: 2, title: "Assign Cookies — LC 455", diff: "Easy", pattern: "Greedy / Two Pointers / Sorting", slug: "assign-cookies" },
-                { num: 3, title: "Best Time to Buy and Sell Stock II", diff: "Medium", pattern: "Greedy", slug: "best-time-to-buy-and-sell-stock-ii", imp: true },
-                { num: 4, title: "Activity Selection Problem", diff: "Medium", pattern: "Greedy / Interval Scheduling", slug: "activity-selection-problem", imp: true },
-                { num: 5, title: "Minimum Number of Platforms", diff: "Medium", pattern: "Greedy / Sweep Line / Two Pointers", slug: "minimum-number-of-platforms", imp: true },
-                { num: 6, title: "Jump Game — LC 55", diff: "Medium", pattern: "Greedy", slug: "jump-game", imp: true },
-                { num: 7, title: "Jump Game II — LC 45", diff: "Medium", pattern: "Greedy / BFS", slug: "jump-game-ii", imp: true },
-                { num: 8, title: "Non-overlapping Intervals — LC 435", diff: "Medium", pattern: "Greedy / Interval Sorting", slug: "non-overlapping-intervals", imp: true },
-                { num: 9, title: "Merge Intervals", diff: "Medium", pattern: "Greedy / Interval Sorting", slug: "merge-intervals", imp: true }
-            ],
-            "Bit Manipulation": [
-                { num: 1, title: "Single Number — LC 136", diff: "Easy", pattern: "Bit Manipulation / XOR", slug: "single-number" },
-                { num: 2, title: "Maximum XOR of Two Numbers — LC 421", diff: "Medium", pattern: "Bit Manipulation / Trie", slug: "maximum-xor-of-two-numbers-in-an-array" },
-                { num: 3, title: "Counting Bits", diff: "Easy", pattern: "Bit Manipulation / 1D DP", slug: "counting-bits" },
-                { num: 4, title: "Count Number of Maximum Bitwise-OR Subsets", diff: "Medium", pattern: "Bit Manipulation / Backtracking", slug: "count-number-of-maximum-bitwise-or-subsets" }
-            ],
-            "Math, Design, & Others": [
-                { num: 1, title: "Design HashMap", diff: "Easy", pattern: "Hash Table Design", slug: "design-hashmap", imp: true },
-                { num: 2, title: "High Five", diff: "Easy", pattern: "Hash Map + Priority Queue", slug: "high-five" },
-                { num: 3, title: "Robot Return to Origin", diff: "Easy", pattern: "Simulation / Math", slug: "robot-return-to-origin" },
-                { num: 4, title: "Pascal's Triangle II", diff: "Easy", pattern: "Math / Combinatorics", slug: "pascals-triangle-ii" },
-                { num: 5, title: "Pascal's Triangle", diff: "Easy", pattern: "Math / Array", slug: "pascals-triangle" },
-                { num: 6, title: "Rectangle Overlap", diff: "Easy", pattern: "Geometry / Math", slug: "rectangle-overlap" },
-                { num: 7, title: "Power of Three", diff: "Easy", pattern: "Math", slug: "power-of-three" },
-                { num: 8, title: "Fraction to Recurring Decimal", diff: "Medium", pattern: "Math / Hash Map", slug: "fraction-to-recurring-decimal", imp: true },
-                { num: 9, title: "Count Primes", diff: "Medium", pattern: "Sieve of Eratosthenes", slug: "count-primes", imp: true },
-                { num: 10, title: "Knight Probability in Chessboard", diff: "Medium", pattern: "DP / Probability", slug: "knight-probability-in-chessboard" },
-                { num: 11, title: "Fraction Addition and Subtraction", diff: "Medium", pattern: "Math / Parsing", slug: "fraction-addition-and-subtraction" },
-                { num: 12, title: "Robot Bounded In Circle", diff: "Medium", pattern: "Simulation / Math", slug: "robot-bounded-in-circle" },
-                { num: 13, title: "LRU Cache", diff: "Medium", pattern: "Hash Map + Doubly Linked List", slug: "lru-cache" },
-                { num: 14, title: "Pairs of Songs with Total Durations Divisible by 60", diff: "Medium", pattern: "Hash Map / Math", slug: "pairs-of-songs-with-total-durations-divisible-by-60" },
-                { num: 15, title: "Min Stack", diff: "Medium", pattern: "Stack Design", slug: "min-stack" },
-                { num: 16, title: "Permutations", diff: "Medium", pattern: "Backtracking", slug: "permutations" },
-                { num: 17, title: "Subsets", diff: "Medium", pattern: "Backtracking", slug: "subsets" },
-                { num: 18, title: "Minimum Area Rectangle", diff: "Medium", pattern: "Hash Map / Geometry", slug: "minimum-area-rectangle" },
-                { num: 19, title: "Pow(x, n)", diff: "Medium", pattern: "Fast Power (Math)", slug: "powx-n" },
-                { num: 20, title: "Combination Sum", diff: "Medium", pattern: "Backtracking", slug: "combination-sum" },
-                { num: 21, title: "Top K Frequent Elements", diff: "Medium", pattern: "Heap / Bucket Sort", slug: "top-k-frequent-elements" },
-                { num: 22, title: "Corporate Flight Bookings", diff: "Medium", pattern: "Prefix Sum / Sweep Line", slug: "corporate-flight-bookings" },
-                { num: 23, title: "Print Zero Even Odd", diff: "Medium", pattern: "Concurrency", slug: "print-zero-even-odd" },
-                { num: 24, title: "Reaching Points", diff: "Hard", pattern: "Math / Modulo", slug: "reaching-points" },
-                { num: 25, title: "LFU Cache", diff: "Hard", pattern: "Hash Map + Doubly Linked List Design", slug: "lfu-cache" },
-                { num: 26, title: "Find Median from Data Stream", diff: "Hard", pattern: "Two Heaps", slug: "find-median-from-data-stream" },
-                { num: 27, title: "Design In-Memory File System", diff: "Hard", pattern: "Trie / OOP Design", slug: "design-in-memory-file-system" }
+                { num: 14, title: "Longest Palindromic Substring", diff: "Medium", pattern: "Expand Around Center / 2D DP", slug: "longest-palindromic-substring" },
+                { num: 15, title: "Palindromic Substrings", diff: "Medium", pattern: "Expand Around Center / 2D DP", slug: "palindromic-substrings" },
+                { num: 16, title: "Unique Paths", diff: "Medium", pattern: "2D Grid DP / Combinatorics", slug: "unique-paths" },
+                { num: 17, title: "Unique Paths II", diff: "Medium", pattern: "2D Grid DP", slug: "unique-paths-ii" },
+                { num: 18, title: "Minimum Path Sum", diff: "Medium", pattern: "2D Grid DP", slug: "minimum-path-sum", imp: true },
+                { num: 19, title: "Longest Common Subsequence — LC 1143", diff: "Medium", pattern: "2D DP / String DP", slug: "longest-common-subsequence", imp: true },
+                { num: 20, title: "Longest Palindromic Subsequence — LC 516", diff: "Medium", pattern: "2D DP / LCS Pattern", slug: "longest-palindromic-subsequence", imp: true },
+                { num: 21, title: "Edit Distance", diff: "Medium", pattern: "2D DP / String DP", slug: "edit-distance", imp: true },
+                { num: 22, title: "Best Time to Buy and Sell Stock with Cooldown", diff: "Medium", pattern: "State Machine DP", slug: "best-time-to-buy-and-sell-stock-with-cooldown" },
+                { num: 23, title: "Distinct Subsequences", diff: "Hard", pattern: "2D DP / String Matching", slug: "distinct-subsequences" },
+                { num: 24, title: "Regular Expression Matching", diff: "Hard", pattern: "2D DP / String Matching", slug: "regular-expression-matching" }
             ]
         };
 
         // Application State
         let activeCategory = Object.keys(dsaData)[0];
-        let savedProgress = JSON.parse(localStorage.getItem('dsaProgress')) || {};
+        let savedProgress = {};
+        try {
+            savedProgress = JSON.parse(localStorage.getItem('dsaProgress')) || {};
+        } catch (e) {
+            savedProgress = {};
+        }
         let sortByDifficulty = true;
         let filterImpOnly = false;
         let totalProblems = 0;
@@ -642,7 +669,11 @@
                 delete savedProgress[id];
             }
             
-            localStorage.setItem('dsaProgress', JSON.stringify(savedProgress));
+            try {
+                localStorage.setItem('dsaProgress', JSON.stringify(savedProgress));
+            } catch (e) {
+                // Ignore storage quota or sandbox errors
+            }
             
             const titleLink = document.getElementById(`title_${id}`);
             const row = document.getElementById(`row_${id}`);
@@ -777,7 +808,11 @@
 
         function confirmResetProgress() {
             savedProgress = {};
-            localStorage.removeItem('dsaProgress');
+            try {
+                localStorage.removeItem('dsaProgress');
+            } catch (e) {
+                // Ignore storage errors
+            }
             closeResetModal();
             renderTabs();
             renderTable(activeCategory);
