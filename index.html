@@ -21,7 +21,7 @@
                     }
                 }
             }
-        }
+        };
     </script>
     <style>
         /* Custom scrollbar for dark mode aesthetic */
@@ -67,7 +67,7 @@
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold uppercase tracking-wider mb-2">
                         <span>Curated Interview Roadmap</span>
                         <span>•</span>
-                        <span id="total-count-badge">139 Problems</span>
+                        <span id="total-count-badge">145 Problems</span>
                     </div>
                     <h1 class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 tracking-tight">
                         DSA Master Preparation Guide
@@ -102,7 +102,7 @@
                                 <h2 class="text-base font-semibold text-gray-200">Overall Progress</h2>
                                 <p class="text-xs text-gray-400 mt-0.5" id="imp-progress-text">0 / 0 ⭐ Imp solved</p>
                             </div>
-                            <span id="progress-text" class="text-indigo-400 font-bold font-mono text-lg">0 / 139 (0%)</span>
+                            <span id="progress-text" class="text-indigo-400 font-bold font-mono text-lg">0 / 145 (0%)</span>
                         </div>
                         <div class="w-full bg-gray-700/80 rounded-full h-3.5 overflow-hidden p-0.5 border border-gray-600/40">
                             <div id="progress-bar" class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 h-full rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
@@ -170,7 +170,7 @@
                 <input 
                     type="text" 
                     id="search-input" 
-                    placeholder="Search problem title or pattern (e.g. 'Sliding Window', 'Knapsack', 'BFS', 'Stack')..." 
+                    placeholder="Search problem title or pattern (e.g. 'Sliding Window', 'Knapsack', 'BFS', 'Greedy')..." 
                     class="w-full bg-gray-800/90 text-gray-100 placeholder-gray-400 pl-11 pr-10 py-2.5 rounded-xl border border-gray-700 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm transition-all"
                     oninput="handleFilterChange()"
                 >
@@ -199,7 +199,7 @@
                 </select>
 
                 <!-- Important Only Toggle -->
-                <button id="imp-filter-btn" onclick="toggleImpFilter()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-medium border transition-all bg-gray-800 text-gray-300 border-gray-700 hover:bg-gray-750">
+                <button id="imp-filter-btn" onclick="toggleImpFilter()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-medium border transition-all bg-gray-800 text-gray-300 border-gray-700 hover:bg-gray-700">
                     <span>⭐ Imp Only</span>
                 </button>
             </div>
@@ -277,7 +277,7 @@
                 <h3 class="text-lg font-bold text-gray-100">Reset All Progress?</h3>
             </div>
             <p class="text-sm text-gray-400 mb-6">
-                This will clear all completed checkboxes across all 10 categories. This action cannot be undone.
+                This will clear all completed checkboxes across all 12 categories. This action cannot be undone.
             </p>
             <div class="flex justify-end gap-3">
                 <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-gray-700 hover:bg-gray-600 text-gray-200 text-sm font-medium transition-colors">
@@ -291,24 +291,26 @@
     </div>
 
     <script>
-        // Complete Data Source with 10 Categories (139 Problems, ordered Easy -> Medium -> Hard)
+        // Complete Data Source with 12 Categories (145 Problems, ordered Easy -> Medium -> Hard)
         const dsaData = {
-            "Arrays & Hashing": [
+            "Arrays": [
+                { num: 1, title: "Majority Element", diff: "Easy", pattern: "Boyer-Moore Voting / Array", slug: "majority-element" },
+                { num: 2, title: "Running Sum of 1D Array", diff: "Easy", pattern: "Prefix Sum", slug: "running-sum-of-1d-array" },
+                { num: 3, title: "Find Pivot Index", diff: "Easy", pattern: "Prefix Sum", slug: "find-pivot-index" },
+                { num: 4, title: "Product of Array Except Self", diff: "Medium", pattern: "Prefix & Suffix Products", slug: "product-of-array-except-self", imp: true }
+            ],
+            "Hashing": [
                 { num: 1, title: "Two Sum", diff: "Easy", pattern: "Hash Map", slug: "two-sum", imp: true },
                 { num: 2, title: "Contains Duplicate", diff: "Easy", pattern: "Hash Set", slug: "contains-duplicate" },
                 { num: 3, title: "Valid Anagram", diff: "Easy", pattern: "Hash Map / Frequency Count", slug: "valid-anagram" },
-                { num: 4, title: "Majority Element", diff: "Easy", pattern: "Boyer-Moore Voting / Hash Map", slug: "majority-element" },
-                { num: 5, title: "Intersection of Two Arrays", diff: "Easy", pattern: "Hash Set", slug: "intersection-of-two-arrays" },
-                { num: 6, title: "Running Sum of 1D Array", diff: "Easy", pattern: "Prefix Sum", slug: "running-sum-of-1d-array" },
-                { num: 7, title: "Find Pivot Index", diff: "Easy", pattern: "Prefix Sum", slug: "find-pivot-index" },
-                { num: 8, title: "Isomorphic Strings", diff: "Easy", pattern: "Hash Map (Bijection)", slug: "isomorphic-strings" },
-                { num: 9, title: "Word Pattern", diff: "Easy", pattern: "Hash Map (Bijection)", slug: "word-pattern" },
-                { num: 10, title: "Group Anagrams", diff: "Medium", pattern: "Hash Map / Sorting", slug: "group-anagrams", imp: true },
-                { num: 11, title: "Top K Frequent Elements", diff: "Medium", pattern: "Bucket Sort / Heap", slug: "top-k-frequent-elements", imp: true },
-                { num: 12, title: "Product of Array Except Self", diff: "Medium", pattern: "Prefix & Suffix Products", slug: "product-of-array-except-self", imp: true },
-                { num: 13, title: "Valid Sudoku", diff: "Medium", pattern: "Hash Set / Matrix", slug: "valid-sudoku" },
-                { num: 14, title: "Longest Consecutive Sequence", diff: "Medium", pattern: "Hash Set", slug: "longest-consecutive-sequence", imp: true },
-                { num: 15, title: "Subarray Sum Equals K", diff: "Medium", pattern: "Prefix Sum / Hash Map", slug: "subarray-sum-equals-k", imp: true }
+                { num: 4, title: "Intersection of Two Arrays", diff: "Easy", pattern: "Hash Set", slug: "intersection-of-two-arrays" },
+                { num: 5, title: "Isomorphic Strings", diff: "Easy", pattern: "Hash Map (Bijection)", slug: "isomorphic-strings" },
+                { num: 6, title: "Word Pattern", diff: "Easy", pattern: "Hash Map (Bijection)", slug: "word-pattern" },
+                { num: 7, title: "Group Anagrams", diff: "Medium", pattern: "Hash Map / Sorting", slug: "group-anagrams", imp: true },
+                { num: 8, title: "Top K Frequent Elements", diff: "Medium", pattern: "Hash Map / Bucket Sort / Heap", slug: "top-k-frequent-elements", imp: true },
+                { num: 9, title: "Valid Sudoku", diff: "Medium", pattern: "2D Array / Matrix / Hash Set", slug: "valid-sudoku" },
+                { num: 10, title: "Longest Consecutive Sequence", diff: "Medium", pattern: "Hash Set", slug: "longest-consecutive-sequence", imp: true },
+                { num: 11, title: "Subarray Sum Equals K", diff: "Medium", pattern: "Prefix Sum / Hash Map", slug: "subarray-sum-equals-k", imp: true }
             ],
             "Two Pointers": [
                 { num: 1, title: "Valid Palindrome", diff: "Easy", pattern: "Two Pointers", slug: "valid-palindrome" },
@@ -451,17 +453,47 @@
                 { num: 22, title: "Best Time to Buy and Sell Stock with Cooldown", diff: "Medium", pattern: "State Machine DP", slug: "best-time-to-buy-and-sell-stock-with-cooldown" },
                 { num: 23, title: "Distinct Subsequences", diff: "Hard", pattern: "2D DP / String Matching", slug: "distinct-subsequences" },
                 { num: 24, title: "Regular Expression Matching", diff: "Hard", pattern: "2D DP / String Matching", slug: "regular-expression-matching" }
+            ],
+            "Greedy": [
+                { num: 1, title: "Assign Cookies", diff: "Easy", pattern: "Greedy / Two Pointers / Sorting", slug: "assign-cookies" },
+                { num: 2, title: "Indian Coins", diff: "Easy", pattern: "Greedy / Coin Change", slug: "minimum-number-of-coins" },
+                { num: 3, title: "Fractional Knapsack", diff: "Medium", pattern: "Greedy / Sorting by Value-to-Weight Ratio", slug: "fractional-knapsack", imp: true },
+                { num: 4, title: "Job Scheduling", diff: "Medium", pattern: "Greedy / Sorting / Disjoint Set", slug: "job-sequencing-problem", imp: true },
+                { num: 5, title: "Activity Selection", diff: "Medium", pattern: "Greedy / Interval Scheduling", slug: "activity-selection-problem", imp: true },
+                { num: 6, title: "Max Length of Pair Chain", diff: "Medium", pattern: "Greedy / Interval Scheduling", slug: "maximum-length-of-pair-chain" }
             ]
         };
 
+        // Safe localStorage helpers to prevent errors in restricted environments
+        function loadSavedProgress() {
+            try {
+                const raw = localStorage.getItem('dsaProgress');
+                return raw ? JSON.parse(raw) : {};
+            } catch (err) {
+                console.warn('Could not read from localStorage:', err);
+                return {};
+            }
+        }
+
+        function persistProgress(progressObj) {
+            try {
+                localStorage.setItem('dsaProgress', JSON.stringify(progressObj));
+            } catch (err) {
+                console.warn('Could not save to localStorage:', err);
+            }
+        }
+
+        function clearPersistedProgress() {
+            try {
+                localStorage.removeItem('dsaProgress');
+            } catch (err) {
+                console.warn('Could not clear localStorage:', err);
+            }
+        }
+
         // Application State
         let activeCategory = Object.keys(dsaData)[0];
-        let savedProgress = {};
-        try {
-            savedProgress = JSON.parse(localStorage.getItem('dsaProgress')) || {};
-        } catch (e) {
-            savedProgress = {};
-        }
+        let savedProgress = loadSavedProgress();
         let sortByDifficulty = true;
         let filterImpOnly = false;
         let totalProblems = 0;
@@ -669,11 +701,7 @@
                 delete savedProgress[id];
             }
             
-            try {
-                localStorage.setItem('dsaProgress', JSON.stringify(savedProgress));
-            } catch (e) {
-                // Ignore storage quota or sandbox errors
-            }
+            persistProgress(savedProgress);
             
             const titleLink = document.getElementById(`title_${id}`);
             const row = document.getElementById(`row_${id}`);
@@ -772,7 +800,7 @@
             if (filterImpOnly) {
                 btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-medium border transition-all bg-yellow-500/15 text-yellow-400 border-yellow-500/40 shadow-sm';
             } else {
-                btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-medium border transition-all bg-gray-800 text-gray-300 border-gray-700 hover:bg-gray-750';
+                btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-medium border transition-all bg-gray-800 text-gray-300 border-gray-700 hover:bg-gray-700';
             }
             handleFilterChange();
         }
@@ -808,11 +836,7 @@
 
         function confirmResetProgress() {
             savedProgress = {};
-            try {
-                localStorage.removeItem('dsaProgress');
-            } catch (e) {
-                // Ignore storage errors
-            }
+            clearPersistedProgress();
             closeResetModal();
             renderTabs();
             renderTable(activeCategory);
