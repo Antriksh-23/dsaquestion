@@ -80,7 +80,7 @@
                         <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"></path>
                         </svg>
-                        <span id="sort-toggle-label">Sort: Difficulty</span>
+                        <span id="sort-toggle-label">Sort: Default Order</span>
                     </button>
                     <button onclick="openResetModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-800 hover:bg-red-950/60 text-gray-400 hover:text-red-400 border border-gray-700 hover:border-red-800/60 text-xs font-medium transition-all shadow-sm">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -291,10 +291,10 @@
     </div>
 
     <script>
-        // Complete Data Source with 12 Categories (147 Problems, ordered Easy -> Medium -> Hard)
+        // Complete Data Source with 12 Categories (147 Problems)
         const dsaData = {
             "Arrays": [
-                { num: 1, title: "Majority Element", diff: "Easy", pattern: "Boyer-Moore Voting / Array", slug: "majority-element" },
+                { num: 1, title: "Majority Element", diff: "Easy", pattern: "Boyer-Moore Voting / Hash Map", slug: "majority-element" },
                 { num: 2, title: "Running Sum of 1D Array", diff: "Easy", pattern: "Prefix Sum", slug: "running-sum-of-1d-array" },
                 { num: 3, title: "Find Pivot Index", diff: "Easy", pattern: "Prefix Sum", slug: "find-pivot-index" },
                 { num: 4, title: "Product of Array Except Self", diff: "Medium", pattern: "Prefix & Suffix Products", slug: "product-of-array-except-self", imp: true }
@@ -307,8 +307,8 @@
                 { num: 5, title: "Isomorphic Strings", diff: "Easy", pattern: "Hash Map (Bijection)", slug: "isomorphic-strings" },
                 { num: 6, title: "Word Pattern", diff: "Easy", pattern: "Hash Map (Bijection)", slug: "word-pattern" },
                 { num: 7, title: "Group Anagrams", diff: "Medium", pattern: "Hash Map / Sorting", slug: "group-anagrams", imp: true },
-                { num: 8, title: "Top K Frequent Elements", diff: "Medium", pattern: "Hash Map / Bucket Sort / Heap", slug: "top-k-frequent-elements", imp: true },
-                { num: 9, title: "Valid Sudoku", diff: "Medium", pattern: "2D Array / Matrix / Hash Set", slug: "valid-sudoku" },
+                { num: 8, title: "Top K Frequent Elements", diff: "Medium", pattern: "Bucket Sort / Heap", slug: "top-k-frequent-elements", imp: true },
+                { num: 9, title: "Valid Sudoku", diff: "Medium", pattern: "Hash Set / Matrix", slug: "valid-sudoku" },
                 { num: 10, title: "Longest Consecutive Sequence", diff: "Medium", pattern: "Hash Set", slug: "longest-consecutive-sequence", imp: true },
                 { num: 11, title: "Subarray Sum Equals K", diff: "Medium", pattern: "Prefix Sum / Hash Map", slug: "subarray-sum-equals-k", imp: true }
             ],
@@ -337,20 +337,20 @@
                 { num: 10, title: "Sliding Window Maximum", diff: "Hard", pattern: "Sliding Window / Monotonic Deque", slug: "sliding-window-maximum", imp: true }
             ],
             "Stacks & Queues": [
-                { num: 1, title: "Valid bracket sequence", diff: "Easy", pattern: "Stack", slug: "valid-parentheses", imp: true },
-                { num: 2, title: "Remove consecutive subsequences", diff: "Easy", pattern: "Stack", slug: "remove-all-adjacent-duplicates-in-string" },
-                { num: 3, title: "Implement stack using queue", diff: "Easy", pattern: "Queue / Stack Design", slug: "implement-stack-using-queues" },
-                { num: 4, title: "Implement stack using queues", diff: "Easy", pattern: "Queue / Stack Design (Push Efficient)", slug: "implement-stack-using-queues" },
-                { num: 5, title: "Pop efficient approach", diff: "Easy", pattern: "Queue / Stack Design (Pop Efficient)", slug: "implement-stack-using-queues" },
-                { num: 6, title: "Implement queue using stacks", diff: "Easy", pattern: "Stack / Queue Design", slug: "implement-queue-using-stacks", imp: true },
-                { num: 7, title: "Reverse first k elements of a queue", diff: "Easy", pattern: "Queue / Stack", slug: "reverse-first-k-elements-of-queue" },
-                { num: 8, title: "Next Greater Element", diff: "Medium", pattern: "Monotonic Stack", slug: "next-greater-element-i", imp: true },
-                { num: 9, title: "Stock span problem", diff: "Medium", pattern: "Monotonic Stack", slug: "online-stock-span", imp: true },
-                { num: 10, title: "Next Greater Element - Method 2", diff: "Medium", pattern: "Monotonic Stack (Index / Left-to-Right)", slug: "next-greater-element-ii" },
-                { num: 11, title: "Min Stack", diff: "Medium", pattern: "Stack Design", slug: "min-stack", imp: true },
-                { num: 12, title: "First negative in each window of size ‘k’", diff: "Medium", pattern: "Queue / Sliding Window", slug: "first-negative-integer-in-every-window-of-size-k" },
-                { num: 13, title: "Reorder queue", diff: "Medium", pattern: "Queue / Stack (Interleave Halves)", slug: "interleave-the-first-half-of-the-queue-with-second-half" },
-                { num: 14, title: "Largest area Histogram", diff: "Hard", pattern: "Monotonic Stack", slug: "largest-rectangle-in-histogram", imp: true }
+                { num: 1, title: "Valid bracket sequence", diff: "Easy", pattern: "Stack — Bracket Matching", slug: "valid-parentheses", imp: true },
+                { num: 2, title: "Remove consecutive subsequences", diff: "Easy", pattern: "Stack — Adjacent Removal", slug: "remove-all-adjacent-duplicates-in-string" },
+                { num: 3, title: "Min Stack", diff: "Medium", pattern: "Stack — Design", slug: "min-stack", imp: true },
+                { num: 4, title: "Next Greater Element", diff: "Medium", pattern: "Stack — Monotonic Stack", slug: "next-greater-element-i", imp: true },
+                { num: 5, title: "Next Greater Element - Method 2", diff: "Medium", pattern: "Stack — Monotonic Stack / Circular", slug: "next-greater-element-ii" },
+                { num: 6, title: "Stock span problem", diff: "Medium", pattern: "Stack — Monotonic Stack", slug: "online-stock-span", imp: true },
+                { num: 7, title: "Largest area Histogram", diff: "Hard", pattern: "Stack — Monotonic Stack", slug: "largest-rectangle-in-histogram", imp: true },
+                { num: 8, title: "Implement stack using queue", diff: "Easy", pattern: "Stack — Single Queue Implementation", slug: "implement-stack-using-queues" },
+                { num: 9, title: "Implement stack using queues", diff: "Easy", pattern: "Stack — Two Queues Implementation", slug: "implement-stack-using-queues" },
+                { num: 10, title: "Pop efficient approach", diff: "Easy", pattern: "Stack — Queue-based Pop Efficient", slug: "implement-stack-using-queues" },
+                { num: 11, title: "Implement queue using stacks", diff: "Easy", pattern: "Queue — Stack-based Implementation", slug: "implement-queue-using-stacks", imp: true },
+                { num: 12, title: "Reverse first k elements of a queue", diff: "Easy", pattern: "Queue — Stack / Reversal", slug: "reverse-first-k-elements-of-queue" },
+                { num: 13, title: "First negative in each window of size ‘k’", diff: "Medium", pattern: "Queue — Sliding Window / Deque", slug: "first-negative-integer-in-every-window-of-size-k", imp: true },
+                { num: 14, title: "Reorder queue", diff: "Medium", pattern: "Queue — Interleaving / Stack", slug: "reorder-queue" }
             ],
             "Linked Lists": [
                 { num: 1, title: "Reverse Linked List", diff: "Easy", pattern: "Pointer Manipulation", slug: "reverse-linked-list", imp: true },
@@ -457,12 +457,12 @@
                 { num: 24, title: "Regular Expression Matching", diff: "Hard", pattern: "2D DP / String Matching", slug: "regular-expression-matching" }
             ],
             "Greedy": [
-                { num: 1, title: "Assign Cookies", diff: "Easy", pattern: "Greedy / Two Pointers / Sorting", slug: "assign-cookies" },
-                { num: 2, title: "Indian Coins", diff: "Easy", pattern: "Greedy / Coin Change", slug: "minimum-number-of-coins" },
-                { num: 3, title: "Fractional Knapsack", diff: "Medium", pattern: "Greedy / Sorting by Value-to-Weight Ratio", slug: "fractional-knapsack", imp: true },
-                { num: 4, title: "Job Scheduling", diff: "Medium", pattern: "Greedy / Sorting / Disjoint Set", slug: "job-sequencing-problem", imp: true },
+                { num: 1, title: "Assign Cookies", diff: "Easy", pattern: "Greedy / Two Pointers / Sorting", slug: "assign-cookies", imp: true },
+                { num: 2, title: "Indian Coins", diff: "Easy", pattern: "Greedy / Coin Change", slug: "indian-coins" },
+                { num: 3, title: "Fractional Knapsack", diff: "Medium", pattern: "Greedy / Ratio Sorting", slug: "fractional-knapsack", imp: true },
+                { num: 4, title: "Job Scheduling", diff: "Medium", pattern: "Greedy / Sorting / DSU", slug: "job-sequencing-problem", imp: true },
                 { num: 5, title: "Activity Selection", diff: "Medium", pattern: "Greedy / Interval Scheduling", slug: "activity-selection-problem", imp: true },
-                { num: 6, title: "Max Length of Pair Chain", diff: "Medium", pattern: "Greedy / Interval Scheduling", slug: "maximum-length-of-pair-chain" }
+                { num: 6, title: "Max Length of Pair Chain", diff: "Medium", pattern: "Greedy / Interval Sorting", slug: "maximum-length-of-pair-chain" }
             ]
         };
 
@@ -496,22 +496,22 @@
         // Application State
         let activeCategory = "Stacks & Queues";
         let savedProgress = loadSavedProgress();
-        let sortByDifficulty = true;
+        let sortByDifficulty = false;
         let filterImpOnly = false;
         let totalProblems = 0;
 
         // Difficulty weights for sorting
         const diffWeights = { "Easy": 1, "Medium": 2, "Hard": 3 };
 
-        // Preprocess Data: store default order and difficulty-sorted index
+        // Preprocess Data: assign stable IDs from originalOrder and compute difficulty-sorted index
         for (const cat in dsaData) {
             dsaData[cat].forEach((prob, idx) => {
                 prob.originalOrder = idx + 1;
+                prob.id = `${cat.replace(/[^a-zA-Z0-9]/g, '')}_${prob.originalOrder}`;
             });
-            dsaData[cat].sort((a, b) => diffWeights[a.diff] - diffWeights[b.diff]);
-            dsaData[cat].forEach((prob, index) => {
+            const diffSorted = [...dsaData[cat]].sort((a, b) => diffWeights[a.diff] - diffWeights[b.diff] || a.originalOrder - b.originalOrder);
+            diffSorted.forEach((prob, index) => {
                 prob.num = index + 1;
-                prob.id = `${cat.replace(/[^a-zA-Z0-9]/g, '')}_${prob.num}`;
             });
             totalProblems += dsaData[cat].length;
         }
